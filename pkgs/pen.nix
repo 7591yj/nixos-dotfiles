@@ -15,7 +15,7 @@ if stdenvNoCC.hostPlatform.isDarwin then
 
     src = fetchurl {
       url = "https://www.pen.dev/download/Pen-mac-arm64.dmg";
-      hash = "sha256-n8vqy1d660WoPMruhk8G0NgMAoVuWY+5d3bIgGmASK8=";
+      hash = "sha256-2t3nJH43E5nZWvofqqVoxzH5Mu1V9ZsrpB59R4tzPiA=";
     };
 
     nativeBuildInputs = [ undmg ];
