@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -21,7 +20,7 @@ in
     nix-homebrew = {
       enable = true;
       user = username;
-      enableRosetta = pkgs.stdenv.hostPlatform.isAarch64;
+      enableRosetta = false;
       autoMigrate = true;
     };
   };
