@@ -34,7 +34,7 @@ else
   let
     src = fetchurl {
       url = "https://www.pen.dev/download/Pen-linux-x86_64.AppImage";
-      hash = "sha256-jeXzHuafDQixar7M3WpTiCuRvW4p9b5dCf4IaB7rsNU=";
+      hash = "sha256-EQiyJwrJGI3asmICWYNrJTGugJua8txdczgpKpz05uU=";
     };
     contents = appimageTools.extract {
       inherit pname version src;
