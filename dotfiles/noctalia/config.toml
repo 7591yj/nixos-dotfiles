@@ -1,0 +1,331 @@
+# Noctalia v5 base configuration (curated dotfiles layer).
+# GUI edits in Settings are saved separately to ~/.local/state/noctalia/settings.toml.
+# Docs: https://docs.noctalia.dev/noctalia/configuration/
+# Validate with: noctalia config validate
+
+[accessibility]
+ui_scale = 1.0
+font_scale = 1.0
+
+[shell]
+corner_radius_scale = 1.0
+font_family = "PlemolJP35 Console NF"
+time_format = "{:%I:%M:%S %p}"
+date_format = "%A, %x"
+telemetry_enabled = false
+polkit_agent = true
+launch_apps_as_systemd_services = true
+umbriel_overview_type_to_launch_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+umbriel_audio_provider_enabled = true
+show_location = true
+clipboard_enabled = true
+clipboard_keep_from_closed_apps = true
+clipboard_auto_paste = "auto"
+circular_avatar = true
+
+[shell.screenshot]
+directory = "~/Pictures/Screenshots"
+freeze_screen = false
+
+[shell.animation]
+enabled = true
+speed = 1.0
+
+[shell.greeter_sync]
+auto_sync = true
+
+[shell.screen_corners]
+size = 16
+
+[shell.panel]
+transparency_mode = "glass"
+borders = true
+border_color = "outline_variant"
+border_width = 1.0
+shadow = true
+launcher_placement = "floating"
+clipboard_placement = "floating"
+control_center_placement = "attached"
+wallpaper_placement = "attached"
+session_placement = "attached"
+launcher_position = "center"
+clipboard_position = "center"
+open_near_click_control_center = true
+
+[shell.window_switcher]
+style = "carousel"
+mru = true
+show_caption = true
+show_count = true
+show_app_icon = true
+
+# ── Wallpaper & Theme ─────────────────────────────────────────────────────────
+
+[wallpaper]
+enabled = true
+fill_mode = "crop"
+transition_on_startup = false
+sync_transitions = true
+directory = "~/Pictures/Wallpapers"
+
+[wallpaper.default]
+path = "~/Pictures/Wallpapers/Wallpapers_background_02.jpg"
+
+[wallpaper.monitors.eDP-1]
+path = "~/Pictures/Wallpapers/Wallpapers_background_02.jpg"
+
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "7591yj"
+wallpaper_scheme = "m3-tonal-spot"
+community_palette = "Oxocarbon"
+
+[theme.templates]
+enable_builtin_templates = true
+# Stylix manages GTK and Qt themes; let Noctalia dynamically theme Umbriel.
+builtin_ids = ["umbriel"]
+enable_community_templates = true
+
+# ── Bar ───────────────────────────────────────────────────────────────────────
+
+[bar.main]
+layer = "top"
+position = "top"
+thickness = 32
+background_opacity = 0.79999998211860657
+compositor_blur = true
+radius = 12
+margin_ends = 8
+margin_edge = 4
+padding = 8
+widget_spacing = 18
+scale = 1.0
+font_scale = 0.9
+shadow = false
+contact_shadow = false
+panel_overlap = 0
+auto_hide = false
+reserve_space = true
+capsule = false
+capsule_opacity = 0.85
+
+start = ["control-center", "media"]
+center = ["workspaces", "taskbar"]
+end = ["keyboard_layout", "battery", "clock"]
+
+[widget.media]
+hide_when_no_media = true
+hide_artist = true
+title_scroll = "on_hover"
+
+[widget.workspaces]
+style = "regular"
+show_labels = false
+hide_when_empty = false
+
+[widget.taskbar]
+only_active_workspace = true
+show_all_outputs = true
+group_by_workspace = false
+show_active_indicator = true
+
+[widget.clock]
+format = "{:%I:%M:%S %p}"
+
+[widget.keyboard_layout]
+hide_when_single_layout = false
+show_glyph = true
+show_label = true
+display = "short"
+
+[widget.keyboard_layout.actions]
+left = "exec fcitx5-remote -t"
+
+[widget.control-center]
+glyph = "square-number-7-filled"
+
+# ── Dock ──────────────────────────────────────────────────────────────────────
+
+[dock]
+enabled = false
+
+# ── Control Center ────────────────────────────────────────────────────────────
+
+[control_center]
+width = 800
+
+[control_center.media]
+show_visualizer = true
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "wallpaper"
+
+[[control_center.shortcuts]]
+type = "session"
+
+# ── Notifications & OSD ───────────────────────────────────────────────────────
+
+[notification]
+enable_daemon = true
+show_app_name = true
+show_actions = true
+keep_dismissed_in_history = true
+group_by_app = true
+layer = "top"
+background_opacity = 0.85
+border = true
+border_color = "outline_variant"
+border_width = 1
+
+[osd]
+position = "bottom_center"
+orientation = "horizontal"
+hide_delay_ms = 1400
+background_opacity = 0.85
+border = true
+border_color = "outline_variant"
+border_width = 1
+
+[osd.kinds]
+volume = true
+volume_output = true
+volume_input = true
+brightness = true
+wifi = true
+bluetooth = true
+power_profile = true
+caffeine = true
+nightlight = true
+dnd = true
+lock_keys = true
+keyboard_layout = true
+privacy = true
+
+# ── Lock Screen & Idle ────────────────────────────────────────────────────────
+
+[lockscreen]
+enabled = true
+grace_period_seconds = 0
+blurred_desktop = true
+transition = ["crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe", "zoom"]
+blur_intensity = 0.5
+tint_intensity = 0.3
+tint_color = "surface"
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = ["lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-1"]
+
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+type = "login_box"
+output = "DP-1"
+box_height = 196.0
+box_width = 810.0
+cx = 960.0
+cy = 898.0
+placement_height = 1080.0
+placement_width = 1920.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+type = "login_box"
+output = "eDP-1"
+box_height = 196.0
+box_width = 810.0
+cx = 768.0
+cy = 814.4
+placement_height = 960.0
+placement_width = 1536.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
+
+[idle]
+pre_action_fade_seconds = 5.0
+
+[idle.behavior.lock]
+enabled = true
+timeout = 300
+action = "lock"
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 600
+action = "screen_off"
+
+[idle.behavior.suspend]
+enabled = true
+timeout = 1200
+action = "lock_and_suspend"
+
+# ── Services ──────────────────────────────────────────────────────────────────
+
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
+
+[system.monitor]
+enabled = true
+
+[location]
+auto_locate = true
+
+[weather]
+enabled = true
+unit = "celsius"
+
+[audio]
+enable_sounds = true
+enable_volume_sounds = true
+enable_notification_sounds = true
+enable_power_sounds = true
+enable_screenshot_sounds = true
+sound_volume = 0.5
+sound_theme = "freedesktop"

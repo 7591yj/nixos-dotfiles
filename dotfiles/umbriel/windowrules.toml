@@ -1,0 +1,99 @@
+# Umbriel window rules (mapped from previous Niri windowrules.kdl)
+# Docs: https://docs.noctalia.dev/umbriel/window-rules/
+
+# Blur Ghostty's translucent background
+[[window_rule]]
+match.app_id = "^com\\.mitchellh\\.ghostty$"
+blur = true
+
+# Dim and blur unfocused windows
+[[window_rule]]
+match.is_focused = false
+opacity = 0.8
+blur = true
+
+[[window_rule]]
+match.is_focused = true
+opacity = 1.0
+
+# Float Noctalia settings & Umbriel portal share picker
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# Open browsers and music player maximized
+[[window_rule]]
+match.app_id = ["^zen-beta$", "^helium$", "^tauonmb$"]
+default_maximize = true
+
+# Keep audio/network control utilities tiled at 50% width
+[[window_rule]]
+match.app_id = ["^pavucontrol$", "^org\\.pulseaudio\\.pavucontrol$", "^nm-connection-editor$"]
+default_floating = false
+default_scrolling_extent = 0.5
+
+# Float small utility windows
+[[window_rule]]
+match.app_id = [
+  "^galculator$",
+  "^blueman-manager$",
+  "^anki$",
+  "^xarchiver$",
+  "^xdg-desktop-portal$",
+]
+default_floating = true
+
+# Float Hex borderless
+[[window_rule]]
+match.app_id = "^anomaly\\.hex$"
+default_floating = true
+border_width = 0
+
+# Picture-in-Picture & Zoom
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.app_id = "^zoom$"
+default_floating = true
+
+# Nautilus centered float at 50% x 50%
+[[window_rule]]
+match.app_id = "^org\\.gnome\\.Nautilus$"
+default_floating = true
+default_floating_size = { width = 0.5, height = 0.5 }
+
+# Messaging & Plane floating rules
+[[window_rule]]
+match.app_id = "^org\\.telegram\\.desktop"
+default_floating = true
+default_scrolling_extent = 0.33333
+default_floating_size = { width = 0.33333 }
+
+[[window_rule]]
+match.app_id = "^Element"
+default_floating = true
+default_scrolling_extent = 0.66667
+default_floating_size = { width = 0.66667 }
+
+[[window_rule]]
+match.title = "[Ll][Ee][Gg][Cc][Oo][Rr][Dd]"
+default_floating = true
+default_scrolling_extent = 0.66667
+default_floating_size = { width = 0.66667 }
+
+[[window_rule]]
+match.app_id = "^chrome-app\\.plane\\.so__-Default$"
+default_maximize = false
+default_floating = true
+default_scrolling_extent = 0.66667
+default_floating_size = { width = 0.66667 }

@@ -5,8 +5,7 @@
     ./portals.nix
     ./keyring.nix
     ./polkit-agent.nix
-    ./dms.nix
-    ./integrations/dms-niri.nix
+    ./noctalia.nix
     ./mutables.nix
   ];
 }

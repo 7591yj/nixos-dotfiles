@@ -18,7 +18,7 @@
     enable = true;
     polarity = "dark";
 
-    base16Scheme = ../../../dotfiles/stylix/themes/tomorrow-night.yaml;
+    base16Scheme = ../../../dotfiles/stylix/themes/7591yj.yaml;
 
     fonts = {
       serif = {
@@ -52,7 +52,7 @@
     cursor = {
       package = pkgs.whitesur-cursors;
       name = "WhiteSur-cursors";
-      size = 24;
+      size = 29;
     };
 
     opacity = {
@@ -89,10 +89,15 @@
           QT_QPA_PLATFORMTHEME = lib.mkForce "gtk3";
         };
 
+        gtk = {
+          gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
+          gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
+        };
+
         dconf.settings."org/gnome/desktop/interface" = {
           color-scheme = lib.mkForce "prefer-dark";
           cursor-theme = lib.mkForce "WhiteSur-cursors";
-          cursor-size = lib.mkForce (lib.gvariant.mkInt32 24);
+          cursor-size = lib.mkForce (lib.gvariant.mkInt32 29);
         };
       }
     )

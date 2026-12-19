@@ -5,7 +5,7 @@
   ...
 }:
 {
-  mySystem.desktop.compositor = "niri";
+  mySystem.desktop.compositor = "umbriel";
 
   # NOTE: This disk predates disko.
   # LUKS and ESP are referenced by UUID so they are not affected by the
