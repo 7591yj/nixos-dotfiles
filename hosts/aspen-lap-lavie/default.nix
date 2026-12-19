@@ -5,6 +5,8 @@
   ...
 }:
 {
+  imports = [ ../../modules/nixos/services/openssh.nix ];
+
   mySystem.desktop.compositor = "umbriel";
 
   # NOTE: This disk predates disko.
@@ -76,7 +78,12 @@
   #   enableSSHSupport = true;
   # };
 
-  # services.openssh.enable = true;
+  services.openssh.openFirewall = false;
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
+
+  users.users.${config.mySystem.username}.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMbRku5I8Sq1Ov+PhYiPZFDMRQvqFpt/DF7Go1UbHdtL 7591yj@cypress-lap-mbp"
+  ];
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

@@ -15,6 +15,7 @@ let
 
     # file management
     localsend
+    sshfs
 
     # graphics
     imagemagick
@@ -59,6 +60,7 @@ in
       "element"
       "ghostty"
       "jellyfin-media-player"
+      "macfuse"
       "discord"
       "makemkv"
       "musicbrainz-picard"
