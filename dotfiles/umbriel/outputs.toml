@@ -1,0 +1,6 @@
+# Machine-specific Umbriel output configuration.
+# Run `umbriel outputs` inside an Umbriel session to see connector names and modes.
+# Docs: https://docs.noctalia.dev/umbriel/outputs/
+
+[output.eDP-1]
+scale = 1.25

@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ ... }:
 {
   imports = [
     # Core system
@@ -15,7 +15,7 @@
     # Locale (base only - input method is optional at host level)
     ../locale/base.nix
 
-    # Desktop base (portals, keyring, polkit, dms)
+    # Desktop base (portals, keyring, polkit, noctalia)
     ../desktop/base.nix
     ../desktop/stylix.nix
 
@@ -46,8 +46,5 @@
     ../../shared/programs/starship/default.nix
     ../../shared/programs/tmux/default.nix
     ../../shared/programs/yazi/default.nix
-
-    # External
-    inputs.dms-plugin-registry.nixosModules.default
   ];
 }

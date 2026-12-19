@@ -4,11 +4,11 @@
 }:
 {
   imports = [
-    ./niri.nix
+    ./umbriel.nix
   ];
 
   options.mySystem.desktop.compositor = lib.mkOption {
-    type = lib.types.enum [ "niri" ];
+    type = lib.types.enum [ "umbriel" ];
     description = "Wayland compositor";
   };
 }

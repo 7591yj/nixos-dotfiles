@@ -1,0 +1,140 @@
+# Umbriel compositor configuration
+# Docs: https://docs.noctalia.dev/umbriel/
+# Validate edits with: umbriel config validate
+
+[include]
+files = [
+  "binds.toml",
+  "outputs.toml",
+  "windowrules.toml",
+]
+
+# Noctalia's built-in Umbriel template writes dynamic theme colors here.
+[include.optional]
+files = [
+  "noctalia.toml",
+]
+
+[general]
+autostart = ["vicinae server"]
+show_cheatsheet = false
+xwayland = true
+xwayland_xsettings = true
+
+# ==============================================================================
+# Input
+[input.keyboard]
+repeat_delay = 200
+repeat_rate = 35
+options = "altwin:swap_lalt_lwin"
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+disable_while_typing = true
+natural_scroll = true
+
+[input.mouse]
+natural_scroll = true
+
+[input.cursor]
+theme = "WhiteSur-cursors"
+size = 29
+hide_when_typing = true
+hide_timeout_ms = 800
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.0
+
+# ==============================================================================
+# Layout (scrolling strip, matching previous Niri workflow)
+[layout]
+mode = "scrolling"
+gap = 4
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+
+# ==============================================================================
+# Appearance
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 12
+
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 2
+radius = 3
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1
+
+[appearance.shadow]
+enabled = true
+softness = 30
+offset_x = 0
+offset_y = 5
+
+[appearance.tab_bar]
+font = "PlemolJP35 Console NF 10"
+
+# ==============================================================================
+# Animations
+[animation]
+enabled = true
+
+[animation.workspaces]
+enabled = true
+curve = "spring:0.8,523"
+
+[animation.windows_in]
+enabled = true
+duration_ms = 150
+curve = "easeout"
+style = "popin"
+scale = 0.9
+
+[animation.windows_out]
+enabled = true
+duration_ms = 150
+curve = "easeout"
+style = "popin"
+scale = 0.9
+
+[animation.windows_move]
+enabled = true
+curve = "spring:0.8,523"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:0.85,423"
+
+[animation.overview]
+enabled = true
+curve = "spring:0.85,800"
+
+# Keep layer animations off: Noctalia animates its own surfaces.
+[animation.layers]
+enabled = false
+
+# ==============================================================================
+# Layer rules (Noctalia blur + launcher dim)
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[[layer_rule]]
+match.namespace = "^vicinae$"
+dim_behind = 0.4
