@@ -1,0 +1,33 @@
+{
+  "settings": {
+    "tabLayout": "sidebar",
+    "addressBar": "sidebar",
+    "commandBarPlacement": "centred",
+    "newTabOpens": "commandBar",
+    "newTabPosition": "top",
+    "newTabButtonPosition": "top",
+    "cleanUpInactiveTabsAfterMinutes": null,
+    "restoreSession": true,
+    "shareTabsAcrossWindows": false,
+    "balancedTopApps": true,
+    "peekModifier": "alt",
+    "undoReopensClosedTab": false,
+    "cmdClickCreatesTabGroup": false,
+    "appearance": "auto",
+    "extendWebsiteColor": false,
+    "hideToolbarWhileScrolling": true,
+    "bookmarksBar": "never",
+    "openLinksInLittleArdia": false,
+    "peekLinksToOtherSites": true,
+    "newTabLinksOpenIn": "peek",
+    "tabSwitcherOrder": "inOrder",
+    "tabSwitcherView": "none",
+    "interfaceStyle": "glass",
+    "glassTintWithTheme": false,
+    "glassTintAmount": 0.8,
+    "pageFrame": 0,
+    "borderlessMode": false,
+    "sidebarSide": "right",
+    "autoHideTabs": true
+  }
+}
