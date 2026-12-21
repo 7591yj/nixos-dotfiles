@@ -14,11 +14,10 @@ nb  # nh os build / nh darwin build
 
 ## Hosts
 
-| Host              | Role   | Hardware                     | System             | Channel  | Notes                                                     |
-| ----------------- | ------ | ---------------------------- | ------------------ | -------- | --------------------------------------------------------- |
-| `aspen-lap-lavie` | Laptop | NEC Lavie Sol (Intel 226V)   | NixOS              | unstable | [notes](hosts/aspen-lap-lavie/README.md)                  |
-| `cypress-lap-mbp` | Laptop | Apple MacBook Pro 14' (2023) | nix-darwin         | unstable | -                                                         |
-| `juniper-srv-vm`  | Server | Minisforum N5 NAS (AMD 255)  | Proxmox VM (NixOS) | stable   | Currently stub<br>[notes](hosts/juniper-srv-vm/README.md) |
+| Host              | Role   | Hardware                     | System             | Channel  | Notes                                    |
+| ----------------- | ------ | ---------------------------- | ------------------ | -------- | ---------------------------------------- |
+| `aspen-lap-lavie` | Laptop | NEC Lavie Sol (Intel 226V)   | NixOS              | unstable | [notes](hosts/aspen-lap-lavie/README.md) |
+| `cypress-lap-mbp` | Laptop | Apple MacBook Pro 14' (2023) | nix-darwin         | unstable | -                                        |
 
 ## File Structure
 
