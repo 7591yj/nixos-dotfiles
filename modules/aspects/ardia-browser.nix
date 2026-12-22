@@ -1,4 +1,7 @@
-{ ... }:
+{ lib, ... }:
+let
+  extensions = import ../shared/chromium-extensions.nix;
+in
 {
   repo.aspects.ardia-browser = {
     platforms = [ "darwin" ];
@@ -6,14 +9,20 @@
       {
         homebrew.taps = [ "ardia-browser/tap" ];
         homebrew.casks = [ "ardia-browser/tap/ardia" ];
+        system.activationScripts.postActivation.text = lib.mkBefore ''
+          ardiaPolicy="/Library/Managed Preferences/com.ardia.browser.plist"
+          mkdir -p "/Library/Managed Preferences"
+          if [ ! -f "$ardiaPolicy" ]; then
+            /usr/bin/plutil -create xml1 "$ardiaPolicy"
+          fi
+          /usr/bin/plutil -replace ExtensionInstallForcelist -json ${lib.escapeShellArg (builtins.toJSON extensions)} "$ardiaPolicy"
+        '';
       }
     ];
     homeModules = [
       (
         { lib, pkgs, ... }:
         let
-          inherit (import ../shared/chromium-extensions.nix) ids updateUrl;
-          extensionsDir = "Library/Application Support/com.ardia.browser/Chromium/External Extensions";
           ensureUnduck = pkgs.writeShellScript "ardia-unduck" ''
             export PATH="${lib.makeBinPath [ pkgs.jq ]}:$PATH"
             ${builtins.readFile ../../dotfiles/ardia/unduck.sh}
@@ -40,9 +49,6 @@
           '';
         in
         {
-          home.file = lib.genAttrs (map (id: "${extensionsDir}/${id}.json") (builtins.attrValues ids)) (_: {
-            text = builtins.toJSON { external_update_url = updateUrl; };
-          });
           xdg.configFile."ardia/config.json".source = ../../dotfiles/ardia/config.json;
           home.activation.ardiaUnduck = lib.hm.dag.entryAfter [ "ardiaTopApps" ] ''
             run ${ensureUnduck} ${../../dotfiles/ardia/unduck.applescript} || echo "Could not configure Unduck in Ardia." >&2

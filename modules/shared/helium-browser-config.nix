@@ -1,6 +1,3 @@
-let
-  inherit (import ./chromium-extensions.nix) ids updateUrl;
-in
 {
   policies = {
     AutofillAddressEnabled = false;
@@ -14,7 +11,7 @@ in
     DefaultSearchProviderSearchURL = "https://unduck.link?q={searchTerms}";
     DnsOverHttpsMode = "off";
     DNSInterceptionChecksEnabled = true;
-    ExtensionInstallForcelist = map (id: "${id};${updateUrl}") (builtins.attrValues ids);
+    ExtensionInstallForcelist = import ./chromium-extensions.nix;
     ManagedBookmarks = [
       {
         toplevel_name = "Essentials";
