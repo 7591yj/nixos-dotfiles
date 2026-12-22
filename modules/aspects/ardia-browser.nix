@@ -12,6 +12,8 @@
       (
         { lib, pkgs, ... }:
         let
+          inherit (import ../shared/chromium-extensions.nix) ids updateUrl;
+          extensionsDir = "Library/Application Support/com.ardia.browser/Chromium/External Extensions";
           ensureUnduck = pkgs.writeShellScript "ardia-unduck" ''
             export PATH="${lib.makeBinPath [ pkgs.jq ]}:$PATH"
             ${builtins.readFile ../../dotfiles/ardia/unduck.sh}
@@ -38,6 +40,9 @@
           '';
         in
         {
+          home.file = lib.genAttrs (map (id: "${extensionsDir}/${id}.json") (builtins.attrValues ids)) (_: {
+            text = builtins.toJSON { external_update_url = updateUrl; };
+          });
           xdg.configFile."ardia/config.json".source = ../../dotfiles/ardia/config.json;
           home.activation.ardiaUnduck = lib.hm.dag.entryAfter [ "ardiaTopApps" ] ''
             run ${ensureUnduck} ${../../dotfiles/ardia/unduck.applescript} || echo "Could not configure Unduck in Ardia." >&2

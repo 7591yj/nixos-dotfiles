@@ -1,10 +1,5 @@
 let
-  extensionIds = [
-    "ghmbeldphafepmbegfdlkpapadhbakde"
-    "hlepfoohegkhhmjieoechaddaejaokhf"
-    "gebbhagfogifgggkldgodflihgfeippi"
-    "kchgllkpfcggmdaoopkhlkbcokngahlg"
-  ];
+  inherit (import ./chromium-extensions.nix) ids updateUrl;
 in
 {
   policies = {
@@ -19,9 +14,7 @@ in
     DefaultSearchProviderSearchURL = "https://unduck.link?q={searchTerms}";
     DnsOverHttpsMode = "off";
     DNSInterceptionChecksEnabled = true;
-    ExtensionInstallForcelist = map (
-      id: "${id};https://clients2.google.com/service/update2/crx"
-    ) extensionIds;
+    ExtensionInstallForcelist = map (id: "${id};${updateUrl}") (builtins.attrValues ids);
     ManagedBookmarks = [
       {
         toplevel_name = "Essentials";
