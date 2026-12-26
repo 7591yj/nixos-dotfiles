@@ -19,6 +19,13 @@ nb  # nh os build / nh darwin build
 | `aspen-lap-lavie` | Laptop | NEC Lavie Sol (Intel 226V)   | NixOS              | unstable | [notes](hosts/aspen-lap-lavie/README.md) |
 | `cypress-lap-mbp` | Laptop | Apple MacBook Pro 14' (2023) | nix-darwin         | unstable | -                                        |
 
+## Cypress development
+
+- In a worktree with a reviewed, allowed `.envrc` that uses `use flake`, run `direnv exec . cargo check` to reuse the cached Nix shell.
+- Keep Cargo's default target directory when possible. For isolated builds, leave `CARGO_TARGET_DIR` unset and pass `--target-dir` to Cargo. Changing the environment variable between builds caused sccache misses on Modulino.
+- Check reuse with `sccache --show-stats`. To try incremental compilation and full debug information for one build, run `CARGO_INCREMENTAL=1 CARGO_PROFILE_DEV_DEBUG=2 cargo build`.
+- On a fresh Mac, keep OrbStack's include first in `~/.ssh/config` and add `Include ~/.ssh/config.d/aspen-lap-lavie.conf` before any host blocks.
+
 ## File Structure
 
 ```text
