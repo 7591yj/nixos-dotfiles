@@ -8,7 +8,7 @@
     aspects = [
       "desktop-role"
       "agent-environment"
-      "helium-browser"
+      "ardia-browser"
       "hex"
       "stylix"
       "zen-browser"
