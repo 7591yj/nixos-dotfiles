@@ -21,7 +21,6 @@
     wget
 
     # nix
-    devenv
     direnv
     nh
 
