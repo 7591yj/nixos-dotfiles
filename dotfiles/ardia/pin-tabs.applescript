@@ -2,10 +2,19 @@ on run missingApps
     tell application "Ardia"
         activate
         if (count windows) is 0 then make new window
-        set browserWindow to front window
-        if active profile of browserWindow is missing value then error "Open a regular Ardia window first."
-        if id of active profile of browserWindow is not "default" then error "Open the default Ardia profile first."
-        set originalTab to id of active tab of browserWindow
+        set originalTab to missing value
+        repeat 40 times
+            try
+                set browserWindow to front window
+                set profileId to id of active profile of browserWindow
+                set originalTab to id of active tab of browserWindow
+                exit repeat
+            on error messageText number errorNumber
+                if errorNumber is not -1728 then error messageText number errorNumber
+                delay 0.25
+            end try
+        end repeat
+        if originalTab is missing value or profileId is not "default" then error "Open a regular window in Ardia's default profile."
         repeat with i from 1 to (count missingApps) by 2
             set sitePrefix to item i of missingApps
             set pinnedId to item (i + 1) of missingApps
